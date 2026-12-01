@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101513">
+  <title>APEX — Time Trial</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="Top-down racing game"></canvas>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Apex home"><span class="brand-mark">A</span><span>APEX<span class="brand-light"> / TIME TRIAL</span></span></a>
+      <div class="track-label"><span class="live-dot"></span> CIRCUIT DE LA RIVIÈRE <span class="track-country">— FRANCE</span></div>
+      <button class="sound-button" id="reset" title="Reset car (R)">RESET <kbd>R</kbd></button>
+    </header>
+    <section class="telemetry" aria-live="polite">
+      <div class="speed-card"><div class="speed-number"><span id="speed">000</span><small>KM/H</small></div><div class="speed-meter"><i id="speedbar"></i></div></div>
+      <div class="timer-card"><span class="eyebrow">LAP TIME</span><strong id="lap-time">00:00.000</strong><div class="lap-number">LAP <b id="lap">1</b></div></div>
+      <div class="best-card"><span class="eyebrow">PERSONAL BEST</span><strong id="best-time">--:--.---</strong><div class="lap-number">DELTA <b id="delta">—</b></div></div>
+    </section>
+    <aside class="controls"><div><kbd>W</kbd><kbd>↑</kbd> ACCELERATE</div><div><kbd>S</kbd><kbd>↓</kbd> BRAKE</div><div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> STEER</div><div class="control-tip">Brake before the apex. Stay inside the kerbs.</div></aside>
+    <div class="flag" id="flag"><span class="flag-icon">◆</span><span id="flag-text">READY</span></div>
+    <footer><span>PERSONAL TIME TRIAL</span><span class="footer-center">DRIVE CLEAN. GO FAST.</span><span>ESC TO PAUSE</span></footer>
+    <div class="paused hidden" id="paused"><div>SESSION PAUSED</div><small>PRESS ESC TO RESUME</small></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
