@@ -1,29 +1,46 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101513">
-  <title>APEX — Time Trial</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101513"><title>APEX — Time Trial</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="game-shell">
     <canvas id="game" aria-label="Top-down racing game"></canvas>
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Apex home"><span class="brand-mark">A</span><span>APEX<span class="brand-light"> / TIME TRIAL</span></span></a>
-      <div class="track-label"><span class="live-dot"></span> CIRCUIT DE LA RIVIÈRE <span class="track-country">— FRANCE</span></div>
+      <button class="brand home-brand" id="home-button" aria-label="Return to circuit selection"><span class="brand-mark">A</span><span>APEX<span class="brand-light"> / TIME TRIAL</span></span></button>
+      <div class="track-label"><span class="live-dot"></span><span id="track-name">CIRCUIT DE LA RIVIÈRE</span><span class="track-country" id="track-country"> — FRANCE</span></div>
       <button class="sound-button" id="reset" title="Reset car (R)">RESET <kbd>R</kbd></button>
     </header>
+
     <section class="telemetry" aria-live="polite">
       <div class="speed-card"><div class="speed-number"><span id="speed">000</span><small>KM/H</small></div><div class="speed-meter"><i id="speedbar"></i></div></div>
       <div class="timer-card"><span class="eyebrow">LAP TIME</span><strong id="lap-time">00:00.000</strong><div class="lap-number">LAP <b id="lap">1</b></div></div>
       <div class="best-card"><span class="eyebrow">PERSONAL BEST</span><strong id="best-time">--:--.---</strong><div class="lap-number">DELTA <b id="delta">—</b></div></div>
     </section>
+
     <aside class="controls"><div><kbd>W</kbd><kbd>↑</kbd> ACCELERATE</div><div><kbd>S</kbd><kbd>↓</kbd> BRAKE</div><div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> STEER</div><div class="control-tip">Brake before the apex. Stay inside the kerbs.</div></aside>
     <div class="flag" id="flag"><span class="flag-icon">◆</span><span id="flag-text">READY</span></div>
     <footer><span>PERSONAL TIME TRIAL</span><span class="footer-center">DRIVE CLEAN. GO FAST.</span><span>ESC TO PAUSE</span></footer>
     <div class="paused hidden" id="paused"><div>SESSION PAUSED</div><small>PRESS ESC TO RESUME</small></div>
+
+    <section class="home-screen" id="home-screen">
+      <div class="home-copy"><span class="kicker">APEX TIME TRIAL</span><h1>CHOOSE<br><em>YOUR CIRCUIT</em></h1><p>Four legendary layouts. One clean lap.</p></div>
+      <div class="circuit-panel">
+        <div class="circuit-list" id="circuit-list">
+          <button class="circuit-card selected" data-circuit="monaco"><span class="country">MC</span><span><strong>MONACO</strong><small>Circuit de Monaco · Monaco</small></span><b>3.34 KM</b></button>
+          <button class="circuit-card" data-circuit="spa"><span class="country">BE</span><span><strong>SPA-FRANCORCHAMPS</strong><small>Circuit de Spa-Francorchamps · Belgium</small></span><b>7.00 KM</b></button>
+          <button class="circuit-card" data-circuit="nurburgring"><span class="country">DE</span><span><strong>NÜRBURGRING GP</strong><small>Nürburgring · Germany</small></span><b>5.14 KM</b></button>
+          <button class="circuit-card" data-circuit="barcelona"><span class="country">ES</span><span><strong>BARCELONA-CATALUNYA</strong><small>Circuit de Barcelona-Catalunya · Spain</small></span><b>4.66 KM</b></button>
+        </div>
+        <div class="leaderboard">
+          <div class="leaderboard-head"><span>LEADERBOARD</span><strong id="leaderboard-circuit">MONACO</strong></div>
+          <ol id="leaderboard-list"><li><span>1</span><b>—</b><time>--:--.---</time></li><li><span>2</span><b>—</b><time>--:--.---</time></li><li><span>3</span><b>—</b><time>--:--.---</time></li></ol>
+          <button class="start-button" id="start-button">START TIME TRIAL <span>→</span></button>
+        </div>
+      </div>
+    </section>
   </main>
   <script src="game.js"></script>
 </body>
